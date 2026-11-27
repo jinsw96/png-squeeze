@@ -273,8 +273,8 @@ function encode(s: Samples, width: number, height: number): Uint8Array {
   let best: Uint8Array | null = null;
   for (const choice of choices) {
     const raw = filtered(s.data, width, height, s.bpp, choice);
-    for (const strategy of [0, 1]) {
-      const z = new Uint8Array(deflateSync(raw, { level: 9, memLevel: 8, strategy, chunkSize: 64 * 1024 }));
+    for (const strategy of [0, 1]) for (const memLevel of [7, 9]) {
+      const z = new Uint8Array(deflateSync(raw, { level: 9, memLevel, strategy, chunkSize: 64 * 1024 }));
       if (best === null || z.length < best.length) best = z;
     }
   }
