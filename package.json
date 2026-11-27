@@ -1,0 +1,7 @@
+{
+  "name": "png-squeeze",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Lossless PNG squeezer for make.fun's png-squeeze bounty"
+}
